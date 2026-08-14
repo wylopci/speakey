@@ -74,6 +74,9 @@ Full step-by-step instructions are in the interactive *Install Guide* inside the
 
 ## 🗒 Changelog
 
+### 3.6.6 (2026-08-14)
+- **Fixed recordings coming out barely audible after connecting certain external monitors or Type-C hubs.** The microphone-selection logic used to prefer any input device whose name contained "usb" — but many external monitors and hubs register a phantom "USB Audio" input device the moment they're plugged in, one that picks up almost no sound at all. That phantom device was winning over the microphone the user had actually selected in System Settings, so even though System Settings showed the correct input device with a normal level, Speakey was silently recording from the near-silent phantom device instead. It now trusts the system's default input device first (the one the user actually chose in System Settings), only falling back to keyword matching if that lookup fails, and the overly broad "usb" keyword has been dropped in favor of specific microphone brand names only (Yeti/Blue/Rode/Focusrite/Scarlett)
+
 ### 3.6.5 (2026-08-03)
 - **Fixed cloud speech recognition failing permanently once the custom vocabulary grew large enough.** Groq's Whisper API caps the vocabulary hint at 896 UTF-8 *bytes*, not characters — since each Chinese character takes 3 bytes, that's really only about 260 Chinese characters of headroom. The custom vocabulary keeps growing with no cap as the "self-evolution" feature adds terms, and once it crossed that threshold, cloud recognition (Chinese/Taiwanese) started getting rejected by the server on every single request (shown as "Groq API 無回應 Error code 400"), and the built-in retry couldn't help since it resent the same oversized prompt. Local and Apple-engine recognition were unaffected. The prompt is now trimmed to fit the byte budget automatically, keeping the most recently added terms, so it can no longer grow past the limit
 
