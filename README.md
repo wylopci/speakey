@@ -72,6 +72,10 @@ Mac 上的 AI 語音輸入——在任何 App 的任何輸入框,用嘴巴代替
 - Apple Silicon 或 Intel 晶片(請下載對應版本)
 - 需要網路(語音辨識為雲端)
 
+## 🧰 同作者的其他 App
+
+**🔋 [ClamCharge](https://github.com/wylopci/clamcharge)**:MacBook 接上外接螢幕、闔蓋當桌機用時,自動只充到 80%,減少電池耗損;拔掉螢幕就恢復充到 100%。免費,需要 Apple Silicon、macOS 13 以上。
+
 ## 🗒 版本更新紀錄
 
 ### 3.6.8(2026-08-20)

@@ -72,6 +72,10 @@ Full step-by-step instructions are in the interactive *Install Guide* inside the
 - Apple Silicon or Intel chip (download the matching build)
 - Internet connection required (speech recognition runs in the cloud)
 
+## 🧰 Also by the same developer
+
+**🔋 [ClamCharge](https://github.com/wylopci/clamcharge/blob/main/README.en.md)**: Use your MacBook with the lid closed and an external display? ClamCharge automatically stops charging at 80% to reduce battery wear, then goes back to 100% when you unplug the display. Free. Requires Apple silicon and macOS 13 or later.
+
 ## 🗒 Changelog
 
 ### 3.6.8 (2026-08-20)

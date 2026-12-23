@@ -72,6 +72,10 @@ Mac용 AI 음성 입력——어떤 앱의 어떤 입력창에서든 키보드 �
 - Apple Silicon 또는 Intel 칩(해당하는 버전을 다운로드하세요)
 - 인터넷 연결 필요(음성 인식은 클라우드에서 처리됩니다)
 
+## 🧰 같은 개발자의 다른 앱
+
+**🔋 [ClamCharge](https://github.com/wylopci/clamcharge/blob/main/README.ko.md)**: MacBook을 덮고 외장 디스플레이에 연결해 쓸 때 자동으로 80%까지만 충전해 배터리 노화를 줄여 줍니다. 디스플레이를 분리하면 다시 100%까지 충전합니다. 무료이며 Apple Silicon과 macOS 13 이상이 필요합니다.
+
 ## 🗒 업데이트 내역
 
 ### 3.6.8 (2026-08-20)
