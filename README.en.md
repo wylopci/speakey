@@ -78,6 +78,11 @@ Full step-by-step instructions are in the interactive *Install Guide* inside the
 
 ## 🗒 Changelog
 
+### 3.6.9 (2026-12-25)
+- **Fixed stray "惜惜" at the start of sentences, or whole sentences disappearing, when the recognition language is set to Chinese with on-device recognition**: The on-device Chinese/Taiwanese model (Breeze-ASR-26) is prone to errors when it receives your custom terms as a prompt, so Chinese mode no longer sends them to this model. Custom terms still apply during polishing. Taiwanese mode is unchanged.
+- **Fixed the previous language's prompt being reused after switching recognition language**: For example, after switching from Taiwanese back to Auto, the old prompt could stay in use until the idle model was unloaded.
+- **Fixed less consistent results after a short-phrase retry**: When a result is unusually short, Speakey retries once with a more random setting. That setting used to carry over to every later sentence; it is now reset for each recognition.
+
 ### 3.6.8 (2026-08-20)
 - **Fixed paste silently doing nothing while the log reports success — most common with third-party Zhuyin/Bopomofo input methods like vChewing**: The paste flow used to send `keystroke "v" using command down` via AppleScript (System Events) as the primary method. That command sends a *character*, not a key — the system looks up, in real time, which key combination produces the character "v" under the currently active keyboard layout. Under a Zhuyin layout, pressing V alone doesn't produce "v" — Option+V does — so the actual keys sent ended up being ⌥⌘V instead of ⌘V. Most apps (including Electron-based ones) simply ignore ⌥⌘V, yet osascript reports no error at all, so the log showed "sent" while nothing actually happened, and restarting the app didn't help. Paste now goes through CGEvent first — sending a fixed physical key code for Cmd+V that bypasses this character lookup entirely and is unaffected by keyboard layout or input method — with the AppleScript method kept only as a fallback
 
